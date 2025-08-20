@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemet - Your Egyptian Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app-container">
+        <div class="phone-frame">
+            <div class="phone-inner">
+                <!-- Status Bar -->
+                <div class="status-bar"><div>9:41</div><div><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></div></div>
+                
+                <!-- App Header with Control Panel -->
+                <div class="app-header">
+                    <h1>Kemet</h1>
+                    <div class="header-controls">
+                        <button id="control-panel-btn"><i class="fas fa-user-circle"></i></button>
+                    </div>
+                </div>
+                <!-- Control Panel Dropdown (Initially Hidden) -->
+                <div id="control-panel-dropdown" class="hidden">
+                    <div class="profile-info">
+                        <div class="profile-avatar">T</div>
+                        <div class="profile-name">Thomas</div>
+                    </div>
+                    <div class="loyalty-info">
+                        <h3>Loyalty Points</h3>
+                        <div class="loyalty-progress-bar"><div id="loyalty-progress"></div></div>
+                        <p><span id="loyalty-points-text">4 / 10</span> to Free Lifetime Subscription</p>
+                    </div>
+                    <div class="language-selector">
+                        <h3>Language</h3>
+                        <div class="lang-options">
+                            <button class="lang-btn active">EN</button>
+                            <button class="lang-btn">AR</button>
+                            <button class="lang-btn">DE</button>
+                            <button class="lang-btn">RU</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- App Content -->
+                <div class="app-content">
+                    <!-- Home Screen -->
+                    <section id="homeScreen" class="screen active">
+                        <div class="section-title"><h2>Informative Videos</h2></div>
+                        <div class="video-carousel">
+                            <div class="video-card"><img src="https://files.catbox.moe/hu6u69.jpg" alt="Video 1"><div class="play-icon"><i class="fas fa-play"></i></div><h3>Secrets of Mummification</h3></div>
+                            <div class="video-card"><img src="https://files.catbox.moe/y8wlxw.jpg" alt="Video 2"><div class="play-icon"><i class="fas fa-play"></i></div><h3>Building Karnak Temple</h3></div>
+                        </div>
+
+                        <div class="section-title"><h2>Must-See Nearby</h2></div>
+                        <div class="nearby-list">
+                            <div class="nearby-card" data-points="1"><img src="https://files.catbox.moe/qjxsyy.jpg" alt="Egyptian Museum"><h3>NMEC Museum</h3><p>Royal Mummies & more</p></div>
+                            <div class="nearby-card" data-points="1"><img src="https://files.catbox.moe/nohcg2.jpg" alt="Khan el-Khalili"><h3>Khan el-Khalili</h3><p>Historic Bazaar</p></div>
+                        </div>
+                    </section>
+                    
+                    <!-- Map Screen -->
+                    <section id="mapScreen" class="screen">
+                        <div class="map-controls">
+                            <button class="map-toggle active" data-category="all">All</button>
+                            <button class="map-toggle" data-category="attraction"><i class="fas fa-landmark"></i> Attractions</button>
+                            <button class="map-toggle" data-category="bazaar"><i class="fas fa-store"></i> Bazaars</button>
+                            <button class="map-toggle" data-category="restaurant"><i class="fas fa-utensils"></i> Restaurants</button>
+                            <button class="map-toggle" data-category="coffee"><i class="fas fa-coffee"></i> Coffee</button>
+                            <button class="map-toggle" data-category="museum"><i class="fas fa-university"></i> Museums</button>
+                        </div>
+                        <div class="map-container">
+                            <!-- Pyramids of Giza -->
+                            <div class="map-marker attraction" style="top: 15%; left: 25%;" data-category="attraction" data-name="Pyramids of Giza" data-description="The last surviving wonder of the ancient world" data-rating="4.9"></div>
+                            
+                            <!-- Egyptian Museum -->
+                            <div class="map-marker museum" style="top: 35%; left: 45%;" data-category="museum" data-name="Egyptian Museum" data-description="Home to the world's largest collection of ancient Egyptian artifacts" data-rating="4.7"></div>
+                            
+                            <!-- Khan el-Khalili -->
+                            <div class="map-marker bazaar" style="top: 40%; left: 50%;" data-category="bazaar" data-name="Khan el-Khalili" data-description="Historic bazaar with traditional crafts and souvenirs" data-rating="4.5"></div>
+                            
+                            <!-- Citadel of Saladin -->
+                            <div class="map-marker attraction" style="top: 55%; left: 55%;" data-category="attraction" data-name="Citadel of Saladin" data-description="Medieval Islamic fortification with stunning city views" data-rating="4.6"></div>
+                            
+                            <!-- Al-Azhar Mosque -->
+                            <div class="map-marker attraction" style="top: 45%; left: 52%;" data-category="attraction" data-name="Al-Azhar Mosque" data-description="One of the oldest mosques in Cairo and center of Islamic learning" data-rating="4.8"></div>
+                            
+                            <!-- Coptic Cairo -->
+                            <div class="map-marker attraction" style="top: 70%; left: 40%;" data-category="attraction" data-name="Coptic Cairo" data-description="Historic area with ancient Christian churches and synagogues" data-rating="4.4"></div>
+                            
+                            <!-- Nile Corniche Restaurant -->
+                            <div class="map-marker restaurant" style="top: 30%; left: 60%;" data-category="restaurant" data-name="Nile View Restaurant" data-description="Fine dining with spectacular Nile River views" data-rating="4.3"></div>
+                            
+                            <!-- Traditional Coffee House -->
+                            <div class="map-marker coffee" style="top: 42%; left: 48%;" data-category="coffee" data-name="El Fishawi Cafe" data-description="Historic coffee house in Khan el-Khalili, operating since 1773" data-rating="4.2"></div>
+                            
+                            <!-- Islamic Art Museum -->
+                            <div class="map-marker museum" style="top: 50%; left: 45%;" data-category="museum" data-name="Museum of Islamic Art" data-description="Extensive collection of Islamic artifacts and manuscripts" data-rating="4.5"></div>
+                            
+                            <!-- Local Restaurant -->
+                            <div class="map-marker restaurant" style="top: 65%; left: 35%;" data-category="restaurant" data-name="Abou Tarek" data-description="Famous for authentic Egyptian koshari" data-rating="4.4"></div>
+                        </div>
+                        
+                        <!-- Map Tooltip -->
+                        <div id="map-tooltip" class="map-tooltip hidden">
+                            <h4 id="tooltip-name"></h4>
+                            <p id="tooltip-description"></p>
+                            <div class="tooltip-rating">
+                                <span class="rating-stars"></span>
+                                <span id="tooltip-rating"></span>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Scanner Screen ("The Eye of Horus") -->
+                    <section id="scannerScreen" class="screen">
+                        <div class="section-title">
+                            <h2><i class="fas fa-eye" style="color: var(--pharaoh-gold);"></i> The Eye of Horus</h2>
+                            <p class="section-subtitle">Ancient wisdom reveals hidden stories</p>
+                        </div>
+                        
+                        <div class="eye-of-horus-container">
+                            <div class="horus-eye-symbol">
+                                <div class="eye-animation">
+                                    <div class="eye-outer"></div>
+                                    <div class="eye-inner"></div>
+                                    <div class="eye-pupil"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="scanning-interface">
+                                <div class="scan-frame">
+                                    <div class="scan-corners"></div>
+                                    <div class="scanner-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Point your camera at any Egyptian artifact</p>
+                                    </div>
+                                </div>
+                                
+                                <button class="activate-eye-btn">
+                                    <i class="fas fa-eye"></i>
+                                    Awaken the Eye of Horus
+                                </button>
+                            </div>
+                            
+                            <!-- Story Display Area -->
+                            <div id="horus-story-display" class="story-display hidden">
+                                <div class="story-header">
+                                    <h3 id="artifact-name">Ancient Artifact Detected</h3>
+                                    <div class="story-type">
+                                        <i class="fas fa-scroll"></i>
+                                        <span>Sacred Knowledge</span>
+                                    </div>
+                                </div>
+                                <div class="story-content">
+                                    <p id="artifact-story">The Eye of Horus sees all and reveals the hidden stories of ancient Egypt...</p>
+                                </div>
+                                <div class="story-actions">
+                                    <button class="story-btn" id="scan-again-btn">
+                                        <i class="fas fa-redo"></i>
+                                        Scan Another
+                                    </button>
+                                    <button class="story-btn" id="learn-more-btn">
+                                        <i class="fas fa-book"></i>
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                                  <!-- Marketplace Screen -->
+                    <section id="marketScreen" class="screen">
+                        <div class="section-title"><h2>Authentic Souvenirs</h2></div>
+                         <div class="medal-promo"><i class="fas fa-medal"></i><p>Get a <strong>free handmade medal</strong> with every purchase!</p></div>
+                        <div class="product-grid">
+                            <div class="product-card" data-video="https://assets.mixkit.co/videos/preview/mixkit-visiting-the-luxor-temple-4595-large.mp4" data-name="Canopic Jar Replica" data-description="Sacred vessels used in mummification to store the organs of the deceased. Each jar was protected by one of the four Sons of Horus." data-price="EGP 450" data-story="In ancient Egypt, the preservation of the body was essential for the afterlife journey. These sacred jars held the liver, lungs, stomach, and intestines, each guarded by a protective deity.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/1lvfzf.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Canopic Jar Replica</h3>
+                                    <p class="product-description">Sacred vessels from the mummification process</p>
+                                    <span class="product-price">EGP 450</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card" data-video="https://assets.mixkit.co/videos/preview/mixkit-carved-stone-of-the-hieroglyphic-script-on-a-wall-3037-large.mp4" data-name="Silver Cartouche" data-description="Personalized hieroglyphic nameplate worn by pharaohs and nobles. Your name written in the sacred script of the gods." data-price="EGP 300" data-story="The cartouche was a protective symbol, an oval with a horizontal line at one end, indicating that the name written within was protected for eternity by the gods.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/z94hbf.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Silver Cartouche</h3>
+                                    <p class="product-description">Your name in sacred hieroglyphs</p>
+                                    <span class="product-price">EGP 300</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card" data-name="Papyrus Scroll" data-description="Hand-painted papyrus featuring scenes from the Book of the Dead, created using traditional 5000-year-old techniques." data-price="EGP 250" data-story="Papyrus was the paper of the ancient world, made from the papyrus plant that grew along the Nile. These scrolls contained spells and guidance for the deceased's journey through the afterlife.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/y338e5.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Papyrus Scroll</h3>
+                                    <p class="product-description">Ancient Book of the Dead scenes</p>
+                                    <span class="product-price">EGP 250</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card" data-name="Alabaster Sphinx" data-description="Hand-carved alabaster sphinx, guardian of ancient secrets. Each piece is unique, carved by skilled artisans in Luxor." data-price="EGP 380" data-story="The sphinx represents the pharaoh's divine power, combining human intelligence with the strength of a lion. This mythical guardian protected sacred places and royal tombs.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/0m2slb.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Alabaster Sphinx</h3>
+                                    <p class="product-description">Guardian of ancient mysteries</p>
+                                    <span class="product-price">EGP 380</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card" data-name="Ankh Pendant" data-description="The key of life in sterling silver. This powerful symbol represents eternal life and was carried by gods and pharaohs." data-price="EGP 200" data-story="The ankh, meaning 'life' in ancient Egyptian, was the most sacred symbol. Gods are often depicted holding the ankh, giving the breath of life to pharaohs and mortals.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/00r7ui.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Ankh Pendant</h3>
+                                    <p class="product-description">The eternal key of life</p>
+                                    <span class="product-price">EGP 200</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card" data-name="Scarab Amulet" data-description="Gold-plated scarab beetle amulet, symbol of rebirth and protection. Worn by ancient Egyptians for good fortune." data-price="EGP 180" data-story="The scarab beetle was sacred to the sun god Ra. Ancient Egyptians observed how the beetle rolled dung balls, symbolizing the sun's journey across the sky and the cycle of rebirth.">
+                                <div class="product-image" style="background-image: url('https://files.catbox.moe/s9hwmx.jpg');"></div>
+                                <div class="product-info">
+                                    <h3>Scarab Amulet</h3>
+                                    <p class="product-description">Symbol of rebirth and protection</p>
+                                    <span class="product-price">EGP 180</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product Detail Modal -->
+                        <div id="product-detail-modal" class="product-modal hidden">
+                            <div class="modal-content">
+                                <button class="close-modal" id="close-product-modal">&times;</button>
+                                <div class="product-detail-content">
+                                    <div class="product-image-large" id="modal-product-image"></div>
+                                    <div class="product-details">
+                                        <h2 id="modal-product-name"></h2>
+                                        <p class="product-story" id="modal-product-story"></p>
+                                        <p class="product-full-description" id="modal-product-description"></p>
+                                        <div class="product-price-section">
+                                            <span class="price-label">Price:</span>
+                                            <span class="price-value" id="modal-product-price"></span>
+                                        </div>
+                                        <button class="purchase-btn">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <!-- NEW: Experiences Screen -->
+                    <section id="experiencesScreen" class="screen">
+                        <div class="section-title"><h2>Immersive Experiences</h2></div>
+                        <div class="medal-promo"><i class="fas fa-medal"></i><p>Get a <strong>free handmade medal</strong> when you book an experience!</p></div>
+                        
+                        <!-- Experience Categories -->
+                        <div class="experience-categories">
+                            <button class="category-btn active" data-category="all">All</button>
+                            <button class="category-btn" data-category="workshop">Workshops</button>
+                            <button class="category-btn" data-category="tour">Tours</button>
+                            <button class="category-btn" data-category="cultural">Cultural</button>
+                            <button class="category-btn" data-category="adventure">Adventure</button>
+                        </div>
+                        
+                        <!-- Recommended Experiences -->
+                        <div class="experience-section">
+                            <h3 class="subsection-title"><i class="fas fa-star"></i> Recommended for You</h3>
+                            <div class="experience-list">
+                                <div class="experience-card recommended" data-points="3" data-category="workshop">
+                                    <div class="experience-badge">Recommended</div>
+                                    <img src="https://files.catbox.moe/czw6nq.jpg" alt="Pottery Crafting">
+                                    <div class="experience-content">
+                                        <h4>Clay & Copper Workshop</h4>
+                                        <p>Forge copper and mold clay using ancient techniques passed down through generations.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 3 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Beginner</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 200</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="experience-card recommended" data-points="3" data-category="cultural">
+                                    <div class="experience-badge">Recommended</div>
+                                    <img src="https://files.catbox.moe/vku7b8.webp" alt="Nubian Artistry">
+                                    <div class="experience-content">
+                                        <h4>Nubian Crochet Artistry</h4>
+                                        <p>Weave vibrant bags with Nubian grandmothers and learn traditional patterns.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 2 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Easy</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 150</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Our Best Experiences -->
+                        <div class="experience-section">
+                            <h3 class="subsection-title"><i class="fas fa-crown"></i> Our Best Experiences</h3>
+                            <div class="experience-list">
+                                <div class="experience-card best" data-points="4" data-category="tour">
+                                    <div class="experience-badge best">Best Seller</div>
+                                    <img src="https://files.catbox.moe/lpjtnq.jpg" alt="Pyramid Tour">
+                                    <div class="experience-content">
+                                        <h4>Private Pyramid Sunrise Tour</h4>
+                                        <p>Witness the pyramids at dawn with exclusive access and expert Egyptologist guide.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 4 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Easy</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 800</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="experience-card best" data-points="4" data-category="workshop">
+                                    <div class="experience-badge best">Best Seller</div>
+                                    <img src="https://files.catbox.moe/zm8nv8.jpg" alt="Hieroglyph Workshop">
+                                    <div class="experience-content">
+                                        <h4>Hieroglyph Calligraphy Master Class</h4>
+                                        <p>Learn to write your name in hieroglyphs on authentic papyrus with master scribes.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 2.5 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Intermediate</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 350</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- All Other Experiences -->
+                        <div class="experience-section">
+                            <h3 class="subsection-title"><i class="fas fa-compass"></i> Discover More</h3>
+                            <div class="experience-list">
+                                <div class="experience-card" data-points="2" data-category="cultural">
+                                    <img src="https://files.catbox.moe/yerejd.jpg" alt="Belly Dance">
+                                    <div class="experience-content">
+                                        <h4>Traditional Belly Dance Class</h4>
+                                        <p>Learn the ancient art of belly dance with professional instructors in authentic costumes.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 1.5 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Beginner</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 120</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="experience-card" data-points="3" data-category="adventure">
+                                    <img src="https://files.catbox.moe/u7l50l.jpg" alt="Desert Safari">
+                                    <div class="experience-content">
+                                        <h4>Sahara Desert Camel Safari</h4>
+                                        <p>Journey into the desert on camelback and experience Bedouin hospitality under the stars.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 6 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Moderate</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 600</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="experience-card" data-points="2" data-category="tour">
+                                    <img src="https://files.catbox.moe/mytimq.jpg" alt="Nile Cruise">
+                                    <div class="experience-content">
+                                        <h4>Sunset Felucca Nile Cruise</h4>
+                                        <p>Sail the eternal Nile on a traditional felucca boat as the sun sets over Cairo.</p>
+                                        <div class="experience-details">
+                                            <span class="duration"><i class="fas fa-clock"></i> 2 hours</span>
+                                            <span class="difficulty"><i class="fas fa-signal"></i> Easy</span>
+                                        </div>
+                                        <button class="book-btn">Book for EGP 180</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- NEW: Chatbot Screen -->
+                    <section id="chatbotScreen" class="screen">
+                        <div class="chat-window">
+                            <div class="chat-message bot"><p>Welcome to the Kemet cultural guide! Ask me anything, or try a quiz to test your knowledge.</p></div>
+                        </div>
+                        <div class="chat-suggestions">
+                            <button class="suggestion-btn">Who was Tutankhamun?</button>
+                            <button class="suggestion-btn">Start a quiz!</button>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Ask a question...">
+                            <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Bottom Navigation -->
+                <nav class="bottom-nav">
+                    <div class="nav-item active" data-screen="homeScreen"><i class="fas fa-home"></i><span>Home</span></div>
+                    <div class="nav-item" data-screen="mapScreen"><i class="fas fa-map"></i><span>Map</span></div>
+                    <div class="nav-item" data-screen="scannerScreen"><i class="fas fa-eye"></i><span>Eye of Horus</span></div>
+                    <div class="nav-item" data-screen="marketScreen"><i class="fas fa-store"></i><span>Market</span></div>
+                    <div class="nav-item" data-screen="experiencesScreen"><i class="fas fa-hands-holding-circle"></i><span>Experiences</span></div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Chatbot -->
+    <div id="floating-chatbot" class="floating-chatbot">
+        <i class="fas fa-comments"></i>
+    </div>
+    
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="chatbot-modal hidden">
+        <div class="chatbot-header">
+            <h3>Kemet Cultural Guide</h3>
+            <button id="close-chatbot" class="close-chatbot">&times;</button>
+        </div>
+        <div class="chat-window">
+            <div class="chat-message bot"><p>Welcome to the Kemet cultural guide! Ask me anything, or try a quiz to test your knowledge.</p></div>
+        </div>
+        <div class="chat-suggestions">
+            <button class="suggestion-btn">Who was Tutankhamun?</button>
+            <button class="suggestion-btn">Start a quiz!</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask a question...">
+            <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="videoStoryModal" class="modal"><div class="modal-content"><button class="close-modal">&times;</button><video controls id="productStoryVideo" src=""></video></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
